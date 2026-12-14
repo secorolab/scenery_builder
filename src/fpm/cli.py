@@ -675,7 +675,7 @@ def door_keyframes(ctx, **kwargs):
 
 @generate.command(short_help="Generate a 3D polyline representation for SOPRANO")
 @click.pass_context
-def soprano_poly(ctx, **kwargs):
+def soprano_nvl(ctx, **kwargs):
     """Generate a 3D polyline representation of the floorplan"""
     # get_polyline_floorplan(**ctx.obj, **ctx.parent.params, **kwargs)
     get_nvl_representation(**ctx.obj, **ctx.parent.params, **kwargs)
