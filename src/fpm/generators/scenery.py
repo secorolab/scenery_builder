@@ -342,11 +342,12 @@ def transform_extruded_area_solid(
         center_pos = g.value(swept_area, IFC_CONCEPTS["position"])
         radius = g.value(swept_area, IFC_CONCEPTS["radius"])
         circle_id = get_entity_id(g, swept_area, "circle-profile")
+        point_id = f"{parent_id}-{circle_id}"
         poly = render_ifc_template(
             "ifc/base/circle-profile.json.jinja",
             parent_id=parent_id,
             element_id=element_id,
-            point_id=circle_id,
+            point_id=point_id,
             radius=radius,
             depth=depth,
             extruded_dir=ext_dir,
@@ -573,6 +574,7 @@ def transform_mapped_extruded_area_solid(
 ):
     graph_contents = list()
     solid_id = parent_id + "-" + get_entity_id(g, rep, "extruded-area-solid")
+    logger.debug(f"Transforming mapped extruded area solid {solid_id}")
     # Individual points are specified wrt to extruded area solid frame/origin (ref)
     _, position, _, _, poly = transform_extruded_area_solid(
         g, solid_id, rep, length_unit, parent_id=parent_id
@@ -983,6 +985,7 @@ def query_ifc_task_elements(g, length_unit, elements=["IFCOUTLET", "IFCDUCTSEGME
             )
             graph_contents.extend(plane_normal)
 
+            logger.debug(f"Processing {opening_id}")
             opening_placement = g.value(row["opening"], IFC_CONCEPTS["objectplacement"])
             opening_placement_id = get_entity_id(g, opening_placement, "placement")
 
